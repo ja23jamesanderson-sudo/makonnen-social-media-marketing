@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAKONNEN | Social Media Marketing Portfolio & Services</title>
+    
+    <!-- Google Fonts: Playfair Display (Serif), Great Vibes (Script), Plus Jakarta Sans (Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..800;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blush: '#FFF7F8',
+                        blushSoft: '#FDF2F4',
+                        blushCard: '#FFFBFB',
+                        dustyRose: '#E6A4B4',
+                        roseDeep: '#D88C9A',
+                        plum: '#4A2535',
+                        plumDark: '#3D1F2E',
+                        plumMuted: '#7A5666',
+                        champagne: {
+                            light: '#F3E5AB',
+                            DEFAULT: '#D4AF7A',
+                            dark: '#B8925A'
+                        },
+                        roseGold: {
+                            light: '#F5D7CE',
+                            DEFAULT: '#E8B4B8',
+                            dark: '#C68B77'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFF7F8;
+            color: #4A2535;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Shimmering Rose Gold Gradients */
+        .text-rosegold-gradient {
+            background: linear-gradient(135deg, #C68B77 0%, #D88C9A 48%, #B57367 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .bg-rosegold-gradient {
+            background: linear-gradient(135deg, #E8B4B8 0%, #D88C9A 50%, #C68B77 100%);
+        }
+
+        .bg-rosegold-gradient:hover {
+            background: linear-gradient(135deg, #F5D7CE 0%, #E6A4B4 50%, #C68B77 100%);
+        }
+
+        /* Champagne Gold Gradient Accents */
+        .text-champagne-gradient {
+            background: linear-gradient(135deg, #B8925A 0%, #D4AF7A 50%, #F3E5AB 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .bg-champagne-gradient {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF7A 55%, #C68B77 100%);
+        }
+
+        /* Subtle Ambient Blush & Sparkle Glows */
+        .glow-rose {
+            background: radial-gradient(circle, rgba(230, 164, 180, 0.34) 0%, rgba(255, 247, 248, 0) 70%);
+        }
+
+        .glow-peach {
+            background: radial-gradient(circle, rgba(245, 215, 206, 0.45) 0%, rgba(255, 247, 248, 0) 70%);
+        }
+
+        .glow-champagne {
+            background: radial-gradient(circle, rgba(243, 229, 171, 0.38) 0%, rgba(255, 247, 248, 0) 70%);
+        }
+
+        /* Delicate Pink-Tinted Glassmorphic Card */
+        .glass-card {
+            background: rgba(255, 251, 251, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 122, 0.32);
+            box-shadow: 0 12px 32px -12px rgba(74, 37, 53, 0.08);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 175, 122, 0.72);
+            box-shadow: 0 18px 38px -12px rgba(212, 175, 122, 0.28);
+            transform: translateY(-4px);
+        }
+
+        /* Custom Arched Portrait Frame */
+        .arch-frame {
+            border-radius: 260px 260px 32px 32px;
+        }
+
+        /* Portrait Image Framing */
+        .portrait-img {
+            object-fit: cover;
+            object-position: center 20%;
+        }
+
+        /* Custom Soft Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDF2F4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E6A4B4;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C68B77;
+        }
+
+        /* Modal Transitions */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            transform: scale(0.95) translateY(12px);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .modal-backdrop.open .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Floating Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        /* 3D Interactive Business Card Styles */
+        .card-scene {
+            perspective: 1400px;
+        }
+        .card-tilt {
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease-out;
+        }
+        .business-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+        .business-card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.75rem;
+            overflow: hidden;
+        }
+        .card-front {
+            background:
+                radial-gradient(circle at 85% 15%, rgba(243, 229, 171, 0.45) 0%, transparent 48%),
+                radial-gradient(circle at 12% 88%, rgba(230, 164, 180, 0.35) 0%, transparent 45%),
+                linear-gradient(135deg, #FFFFFF 0%, #FDF2F4 55%, #F8E5E9 100%);
+            border: 1.5px solid rgba(212, 175, 122, 0.65);
+            box-shadow: 0 24px 55px -16px rgba(74, 37, 53, 0.18), 0 0 24px -8px rgba(212, 175, 122, 0.42);
+        }
+        .card-back {
+            transform: rotateY(180deg);
+            background:
+                radial-gradient(circle at 18% 20%, rgba(243, 229, 171, 0.22) 0%, transparent 50%),
+                linear-gradient(145deg, #4A2535 0%, #3D1F2E 100%);
+            border: 1.5px solid rgba(212, 175, 122, 0.65);
+            box-shadow: 0 24px 55px -16px rgba(74, 37, 53, 0.28), 0 0 24px -8px rgba(212, 175, 122, 0.32);
+        }
+        .card-glare {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(243, 229, 171, 0.45) 0%, transparent 55%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            z-index: 20;
+        }
+        .card-scene:hover .card-glare {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="relative selection:bg-dustyRose selection:text-plumDark">
+
+    <!-- Ambient Background Blush & Sparkle Glows -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div class="absolute -top-36 -right-32 w-[580px] h-[580px] glow-rose rounded-full"></div>
+        <div class="absolute top-1/3 -left-44 w-[520px] h-[520px] glow-peach rounded-full"></div>
+        <div class="absolute top-1/2 right-10 w-[440px] h-[440px] glow-champagne rounded-full opacity-75"></div>
+        <div class="absolute bottom-0 right-1/4 w-[620px] h-[620px] glow-rose rounded-full opacity-80"></div>
+    </div>
+
+    <!-- 1. STICKY NAVIGATION BAR -->
+    <header id="navbar" class="sticky top-0 z-40 w-full transition-all duration-300 bg-blush/85 backdrop-blur-md border-b border-roseGold/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo: JLM Monogram + Wordmark -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-full bg-rosegold-gradient p-[1.5px] shadow-md shadow-dustyRose/40 transition-transform duration-300 group-hover:scale-105">
+                        <div class="w-full h-full rounded-full bg-blushCard flex items-center justify-center">
+                            <span class="font-serif font-bold text-sm tracking-tight text-rosegold-gradient">JLM</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-lg sm:text-xl tracking-[0.18em] text-plumDark font-semibold leading-none">MAKONNEN</span>
+                        <span class="text-[10px] tracking-[0.22em] text-plumMuted uppercase mt-1">Social Media Marketing</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-plumMuted">
+                    <a href="#services" class="hover:text-roseDeep transition-colors">Services</a>
+                    <a href="#pillars" class="hover:text-roseDeep transition-colors">Pillars</a>
+                    <a href="#card" class="hover:text-roseDeep transition-colors">Business Card</a>
+                    <a href="#reviews" class="hover:text-roseDeep transition-colors">Reviews</a>
+                    <a href="#contact" class="hover:text-roseDeep transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-rosegold-gradient text-white text-sm font-semibold shadow-md shadow-dustyRose/40 transition-all hover:shadow-lg hover:shadow-dustyRose/60 hover:-translate-y-0.5">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>Book a Strategy Call</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-full border border-roseGold/45 text-plum hover:bg-blushSoft transition-colors">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-blushCard/95 backdrop-blur-lg border-t border-roseGold/25 px-4 py-5 space-y-2.5 shadow-lg">
+            <a href="#services" class="mobile-link block px-4 py-2.5 rounded-full text-plum hover:bg-blushSoft hover:text-roseDeep transition-colors">Services</a>
+            <a href="#pillars" class="mobile-link block px-4 py-2.5 rounded-full text-plum hover:bg-blushSoft hover:text-roseDeep transition-colors">Pillars</a>
+            <a href="#card" class="mobile-link block px-4 py-2.5 rounded-full text-plum hover:bg-blushSoft hover:text-roseDeep transition-colors">Business Card</a>
+            <a href="#reviews" class="mobile-link block px-4 py-2.5 rounded-full text-plum hover:bg-blushSoft hover:text-roseDeep transition-colors">Reviews</a>
+            <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-full text-plum hover:bg-blushSoft hover:text-roseDeep transition-colors">Contact</a>
+            <a href="#contact" class="mobile-link flex items-center justify-center gap-2 mt-2 px-5 py-3 rounded-full bg-rosegold-gradient text-white font-semibold shadow-md shadow-dustyRose/40">
+                <i class="fa-regular fa-calendar-check"></i>
+                <span>Book a Strategy Call</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="relative py-14 sm:py-20 lg:py-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Left Column: Brand Copy & CTAs -->
+                <div class="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blushCard border border-roseGold/40 text-plum text-xs font-medium tracking-wide mb-6 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-dustyRose animate-pulse"></span>
+                        <span>Make the right move and make a Social Move.</span>
+                    </div>
+
+                    <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[0.14em] text-plumDark leading-tight">
+                        MAKONNEN
+                    </h1>
+                    <p class="font-script text-3xl sm:text-4xl text-rosegold-gradient mt-2 mb-5">
+                        Social Media Marketing
+                    </p>
+
+                    <p class="text-base sm:text-lg text-plumMuted max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        Let me market your brand/products everywhere. Elevating modern brands with strategic storytelling, soft luxury aesthetics, and community-driven growth that turns attention into lasting results.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-rosegold-gradient text-white font-semibold text-sm shadow-lg shadow-dustyRose/45 hover:shadow-xl hover:shadow-dustyRose/60 hover:-translate-y-0.5 transition-all">
+                            <i class="fa-regular fa-heart"></i>
+                            <span>Book a Strategy Call</span>
+                        </a>
+                        <a href="#card" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-roseGold-dark/45 bg-blushCard/80 text-plum hover:bg-blushSoft font-medium text-sm transition-all shadow-sm">
+                            <i class="fa-solid fa-id-card text-roseDeep"></i>
+                            <span>View Business Card</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Arched Rose-Gold Portrait Frame -->
+                <div class="lg:col-span-5 flex flex-col items-center order-1 lg:order-2">
+                    <div class="relative w-full max-w-[340px] sm:max-w-[380px]">
+                        <!-- Ambient Floating Glow Behind Frame -->
+                        <div class="absolute -inset-6 glow-rose rounded-full blur-2xl opacity-90 pointer-events-none animate-float"></div>
+
+                        <!-- Rose-Gold & Champagne-Bordered Arched Frame -->
+                        <div class="relative arch-frame p-[4px] bg-gradient-to-b from-champagne-light via-dustyRose to-champagne-dark shadow-2xl shadow-dustyRose/35">
+                            <div class="arch-frame overflow-hidden bg-blushSoft relative aspect-[4/5]">
+                                <img
+                                    id="hero-portrait-img"
+                                    src="Gemini_Generated_Image_a6d59ad6bbddc491.webp"
+                                    alt="Joy Love Makonnen - Social Media Marketing Strategist"
+                                    class="w-full h-full portrait-img transition-transform duration-700 hover:scale-105"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x750/FDF2F4/4A2535?text=MAKONNEN';"
+                                >
+                                <!-- Soft Romantic Plum Vignette for Overlay Legibility -->
+                                <div class="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-plumDark/85 via-plumDark/40 to-transparent pointer-events-none"></div>
+                                
+                                <!-- Signature Overlay Badge -->
+                                <div class="absolute bottom-5 inset-x-5 text-center">
+                                    <p class="font-script text-4xl sm:text-5xl text-champagne-light leading-none drop-shadow">
+                                        Makonnen <span class="text-dustyRose text-2xl">&hearts;</span>
+                                    </p>
+                                <div class="pt-3 border-t border-champagne/35 flex items-center justify-between relative z-10">
+                                    <p class="text-[11px] italic text-plumMuted">“Your Brand, My Passion. Your Growth, Our Goal.”</p>
+                                    <i class="fa-solid fa-heart text-champagne text-sm"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Subtle Quick Image Swap Helper -->
+                        <div class="mt-4 flex items-center justify-center">
+                            <button onclick="openPhotoModal()" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blushCard border border-roseGold/35 text-[11px] text-plumMuted hover:text-plum hover:border-roseDeep transition-colors shadow-sm">
+                                <i class="fa-regular fa-image text-roseDeep"></i>
+                                <span>Swap Portrait Preview</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. CORE PILLARS STRIP -->
+    <section id="pillars" class="py-10 sm:py-14 border-y border-roseGold/25 bg-blushSoft/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-full px-6 py-4 flex items-center justify-center gap-4 text-center md:text-left">
+                    <div class="w-12 h-12 rounded-full bg-rosegold-gradient text-white flex items-center justify-center shrink-0 shadow-md shadow-dustyRose/35">
+                        <i class="fa-solid fa-bullseye text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg font-bold text-plumDark">Strategic Approach</h3>
+                        <p class="text-xs text-plumMuted">Data-led plans tailored to your brand</p>
+                    </div>
+                </div>
+                <div class="glass-card rounded-full px-6 py-4 flex items-center justify-center gap-4 text-center md:text-left">
+                    <div class="w-12 h-12 rounded-full bg-rosegold-gradient text-white flex items-center justify-center shrink-0 shadow-md shadow-dustyRose/35">
+                        <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg font-bold text-plumDark">Creative Content</h3>
+                        <p class="text-xs text-plumMuted">Scroll-stopping visuals &amp; storytelling</p>
+                    </div>
+                </div>
+                <div class="glass-card rounded-full px-6 py-4 flex items-center justify-center gap-4 text-center md:text-left">
+                    <div class="w-12 h-12 rounded-full bg-rosegold-gradient text-white flex items-center justify-center shrink-0 shadow-md shadow-dustyRose/35">
+                        <i class="fa-solid fa-heart text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg font-bold text-plumDark">Real Results</h3>
+                        <p class="text-xs text-plumMuted">Authentic community &amp; lasting growth</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SERVICES SECTION (5 Interactive Cards with Detail Modals) -->
+    <section id="services" class="py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-semibold tracking-[0.24em] uppercase text-roseDeep">What I Offer</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-plumDark mt-2 mb-4">
+                    Signature <span class="text-rosegold-gradient">Services</span>
+                </h2>
+                <p class="text-plumMuted text-sm sm:text-base leading-relaxed">
+                    Tap any service below to explore how we can elevate your online presence with warmth, creativity, and strategy.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <button onclick="openServiceModal(0)" class="glass-card rounded-3xl p-7 text-left group flex flex-col justify-between h-full">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-blushSoft border border-roseGold/35 flex items-center justify-center text-roseDeep text-2xl mb-5 group-hover:bg-rosegold-gradient group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-plumDark mb-2 group-hover:text-roseDeep transition-colors">Social Media Platform Management</h3>
+                        <p class="text-sm text-plumMuted leading-relaxed mb-5">Consistent scheduling, cohesive feed aesthetics, and full management across your channels.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-2 text-xs font-semibold text-roseGold-dark uppercase tracking-wider">
+                        View Details <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                    </span>
+                </button>
+
+                <!-- Service 2 -->
+                <button onclick="openServiceModal(1)" class="glass-card rounded-3xl p-7 text-left group flex flex-col justify-between h-full">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-blushSoft border border-roseGold/35 flex items-center justify-center text-roseDeep text-2xl mb-5 group-hover:bg-rosegold-gradient group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-plumDark mb-2 group-hover:text-roseDeep transition-colors">Influencer Marketing</h3>
+                        <p class="text-sm text-plumMuted leading-relaxed mb-5">Authentic creator partnerships that introduce your products to warm, engaged audiences.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-2 text-xs font-semibold text-roseGold-dark uppercase tracking-wider">
+                        View Details <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                    </span>
+                </button>
+
+                <!-- Service 3 -->
+                <button onclick="openServiceModal(2)" class="glass-card rounded-3xl p-7 text-left group flex flex-col justify-between h-full">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-blushSoft border border-roseGold/35 flex items-center justify-center text-roseDeep text-2xl mb-5 group-hover:bg-rosegold-gradient group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-plumDark mb-2 group-hover:text-roseDeep transition-colors">Content Creation</h3>
+                        <p class="text-sm text-plumMuted leading-relaxed mb-5">Scroll-stopping Reels, TikToks, carousels, and captions crafted to reflect your unique voice.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-2 text-xs font-semibold text-roseGold-dark uppercase tracking-wider">
+                        View Details <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                    </span>
+                </button>
+
+                <!-- Service 4 -->
+                <button onclick="openServiceModal(3)" class="glass-card rounded-3xl p-7 text-left group flex flex-col justify-between h-full">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-blushSoft border border-roseGold/35 flex items-center justify-center text-roseDeep text-2xl mb-5 group-hover:bg-rosegold-gradient group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-chart-simple"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-plumDark mb-2 group-hover:text-roseDeep transition-colors">Ads Management</h3>
+                        <p class="text-sm text-plumMuted leading-relaxed mb-5">Targeted Meta &amp; TikTok ad campaigns designed to turn impressions into real sales and leads.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-2 text-xs font-semibold text-roseGold-dark uppercase tracking-wider">
+                        View Details <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                    </span>
+                </button>
+
+                <!-- Service 5 -->
+                <button onclick="openServiceModal(4)" class="glass-card rounded-3xl p-7 text-left group flex flex-col justify-between h-full md:col-span-2 lg:col-span-2">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+                        <div class="w-14 h-14 rounded-2xl bg-blushSoft border border-roseGold/35 flex items-center justify-center text-roseDeep text-2xl shrink-0 group-hover:bg-rosegold-gradient group-hover:text-white transition-all duration-300">
+                            <i class="fa-regular fa-comments"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-plumDark mb-2 group-hover:text-roseDeep transition-colors">Community Management</h3>
+                            <p class="text-sm text-plumMuted leading-relaxed mb-3">Warm, on-brand engagement across comments and DMs that builds genuine trust and turns casual followers into loyal brand advocates.</p>
+                            <span class="inline-flex items-center gap-2 text-xs font-semibold text-roseGold-dark uppercase tracking-wider">
+                                View Details <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                            </span>
+                        </div>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. INTERACTIVE 3D DIGITAL BUSINESS CARD SECTION -->
+    <section id="card" class="py-20 lg:py-24 bg-blushSoft/65 border-y border-roseGold/25 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-semibold tracking-[0.24em] uppercase text-roseDeep">Interactive Calling Card</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-plumDark mt-2 mb-3">
+                    Digital <span class="text-rosegold-gradient">Business Card</span>
+                </h2>
+                <p class="text-plumMuted text-sm sm:text-base">
+                    Tap the card to flip between sides, or save Joy’s contact directly to your phone.
+                </p>
+            </div>
+
+            <!-- 3D Flip Card Container -->
+            <div class="flex flex-col items-center">
+                <div id="card-scene" class="card-scene w-full max-w-[440px] h-[270px] sm:h-[285px]">
+                    <div id="card-tilt" class="card-tilt w-full h-full relative">
+                        <div id="business-card-inner" class="business-card-inner" onclick="toggleBusinessCard()">
+                            
+                            <!-- FRONT FACE -->
+                            <div class="card-face card-front p-6 sm:p-8 flex flex-col justify-between">
+                                <div class="card-glare"></div>
+                                <div class="flex items-center justify-between relative z-10">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-11 h-11 rounded-full bg-rosegold-gradient p-[1.5px] shadow-md shadow-dustyRose/40">
+                                            <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
+                                                <span class="font-serif font-bold text-xs text-rosegold-gradient">JLM</span>
+                                            </div>
+                                        </div>
+                                        <span class="text-[10px] tracking-[0.24em] uppercase text-plumMuted font-semibold">Makonnen</span>
+                                    </div>
+                                    <span class="text-[10px] px-3 py-1 rounded-full bg-white/80 border border-roseGold/40 text-roseDeep font-medium">
+                                        Tap to flip <i class="fa-solid fa-rotate ml-1"></i>
+                                    </span>
+                                </div>
+
+                                <div class="flex items-center gap-4 sm:gap-5 relative z-10 my-2">
+                                    <div class="w-20 h-20 sm:w-22 sm:h-22 rounded-full p-[3px] bg-rosegold-gradient shrink-0 shadow-lg shadow-dustyRose/40">
+                                        <img
+                                            id="card-avatar-img"
+                                            src="Gemini_Generated_Image_a6d59ad6bbddc491.webp"
+                                            alt="Joy Love Makonnen"
+                                            class="w-full h-full rounded-full portrait-img"
+                                            onerror="this.onerror=null; this.src='https://placehold.co/200x200/FDF2F4/4A2535?text=JLM';"
+                                        >
+                                    </div>
+                                    <div>
+                                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-plumDark leading-tight">Joy Love Makonnen</h3>
+                                        <p class="font-script text-xl text-roseDeep leading-snug">Social Media Marketing</p>
+                                    </div>
+                                </div>
+
+                                <div class="pt-3 border-t border-roseGold/30 flex items-center justify-between relative z-10">
+                                    <p class="text-[11px] italic text-plumMuted">“Your Brand, My Passion. Your Growth, Our Goal.”</p>
+                                    <i class="fa-solid fa-heart text-dustyRose text-sm"></i>
+                                </div>
+                            </div>
+
+                            <!-- BACK FACE -->
+                            <div class="card-face card-back p-6 sm:p-8 flex items-center justify-between gap-4 text-white">
+                                <div class="card-glare"></div>
+                                <div class="flex-1 min-w-0 relative z-10 space-y-2.5 text-xs">
+                                    <p class="font-script text-2xl text-roseGold-light leading-none mb-2">Let’s Connect &hearts;</p>
+                                    <a href="mailto:makonnenthebrand@gmail.com" onclick="event.stopPropagation()" class="flex items-center gap-2 text-white/90 hover:text-roseGold-light transition-colors truncate">
+                                        <i class="fa-regular fa-envelope text-dustyRose w-4"></i>
+                                        <span class="truncate">makonnenthebrand@gmail.com</span>
+                                    </a>
+                                    <a href="tel:0743811265" onclick="event.stopPropagation()" class="flex items-center gap-2 text-white/90 hover:text-roseGold-light transition-colors">
+                                        <i class="fa-solid fa-phone text-dustyRose w-4"></i>
+                                        <span>0743811265</span>
+                                    </a>
+                                    <div class="flex items-center gap-2 text-white/90">
+                                        <i class="fa-brands fa-instagram text-champagne-light w-4"></i>
+                                        <span class="truncate">@joylovemakonnen</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-white/90">
+                                        <i class="fa-brands fa-tiktok text-champagne-light w-4"></i>
+                                        <span class="truncate">@joylovemakonnn</span>
+                                    </div>
+                                    <div class="pt-2">
+                                        <button onclick="event.stopPropagation(); downloadVCard()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-rosegold-gradient text-white text-[11px] font-semibold shadow-sm hover:opacity-95 transition-opacity">
+                                            <i class="fa-solid fa-download"></i>
+                                            <span>Save vCard</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Stylized SVG QR Code -->
+                                <div class="relative z-10 flex flex-col items-center shrink-0">
+                                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-blush p-2 shadow-lg">
+                                        <svg viewBox="0 0 100 100" class="w-full h-full text-plumDark" fill="currentColor" aria-label="QR Code for Makonnen">
+                                            <rect x="4" y="4" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                                            <rect x="12" y="12" width="12" height="12" rx="2"/>
+                                            <rect x="68" y="4" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                                            <rect x="76" y="12" width="12" height="12" rx="2"/>
+                                            <rect x="4" y="68" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                                            <rect x="12" y="76" width="12" height="12" rx="2"/>
+                                            <rect x="42" y="8" width="8" height="8" rx="1"/>
+                                            <rect x="54" y="14" width="8" height="8" rx="1"/>
+                                            <rect x="42" y="26" width="8" height="8" rx="1"/>
+                                            <rect x="10" y="44" width="8" height="8" rx="1"/>
+                                            <rect x="24" y="44" width="12" height="8" rx="1"/>
+                                            <rect x="44" y="42" width="12" height="12" rx="2" fill="#D88C9A"/>
+                                            <rect x="64" y="44" width="8" height="8" rx="1"/>
+                                            <rect x="80" y="44" width="12" height="8" rx="1"/>
+                                            <rect x="42" y="64" width="8" height="12" rx="1"/>
+                                            <rect x="58" y="62" width="12" height="8" rx="1"/>
+                                            <rect x="78" y="62" width="12" height="12" rx="1"/>
+                                            <rect x="54" y="80" width="16" height="10" rx="1"/>
+                                            <rect x="78" y="82" width="12" height="10" rx="1"/>
+                                        </svg>
+                                    </div>
+                                    <span class="text-[9px] tracking-widest uppercase text-roseGold-light mt-1.5">Scan to Connect</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Action Row Below Card -->
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="toggleBusinessCard()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blushCard border border-roseGold/45 text-plum text-xs sm:text-sm font-medium hover:bg-blushSoft transition-all shadow-sm">
+                        <i class="fa-solid fa-rotate text-roseDeep"></i>
+                        <span>Flip Card</span>
+                    </button>
+                    <button onclick="downloadVCard()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-rosegold-gradient text-white text-xs sm:text-sm font-semibold shadow-md shadow-dustyRose/40 hover:shadow-lg transition-all">
+                        <i class="fa-solid fa-address-card"></i>
+                        <span>Download vCard</span>
+                    </button>
+                    <button onclick="copyToClipboard('makonnenthebrand@gmail.com', 'Email')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blushCard border border-roseGold/45 text-plum text-xs sm:text-sm font-medium hover:bg-blushSoft transition-all shadow-sm">
+                        <i class="fa-regular fa-copy text-roseDeep"></i>
+                        <span>Copy Email</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. DIRECT CONTACT SECTION -->
+    <section id="contact" class="py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-semibold tracking-[0.24em] uppercase text-roseDeep">Say Hello</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-plumDark mt-2 mb-4">
+                    Let’s Create <span class="text-rosegold-gradient">Magic Together</span>
+                </h2>
+                <p class="text-plumMuted text-sm sm:text-base">
+                    Reach out directly or send a quick note below to book your next strategy call or brand campaign.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Column: Copy-to-Clipboard Contact Cards -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-4 min-w-0">
+                            <div class="w-11 h-11 rounded-full bg-blushSoft border border-roseGold/35 flex items-center justify-center text-roseDeep shrink-0">
+                                <i class="fa-regular fa-envelope"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-[10px] uppercase tracking-widest text-plumMuted">Email</p>
+                                <p class="text-sm font-semibold text-plumDark truncate">makonnenthebrand@gmail.com</p>
+                            </div>
+                        </div>
+                        <button onclick="copyToClipboard('makonnenthebrand@gmail.com', 'Email')" class="p-2.5 rounded-full bg-blushSoft text-roseDeep hover:bg-rosegold-gradient hover:text-white transition-colors shrink-0" aria-label="Copy Email">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-full bg-blushSoft border border-roseGold/35 flex items-center justify-center text-roseDeep shrink-0">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] uppercase tracking-widest text-plumMuted">Phone / WhatsApp</p>
+                                <p class="text-sm font-semibold text-plumDark">0743811265</p>
+                            </div>
+                        </div>
+                        <button onclick="copyToClipboard('0743811265', 'Phone number')" class="p-2.5 rounded-full bg-blushSoft text-roseDeep hover:bg-rosegold-gradient hover:text-white transition-colors shrink-0" aria-label="Copy Phone">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-4 min-w-0">
+                            <div class="w-11 h-11 rounded-full bg-blushSoft border border-roseGold/35 flex items-center justify-center text-roseDeep shrink-0">
+                                <i class="fa-brands fa-instagram text-lg"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-[10px] uppercase tracking-widest text-plumMuted">IG / FB / TikTok</p>
+                                <p class="text-sm font-semibold text-plumDark truncate">@joylovemakonnen</p>
+                            </div>
+                        </div>
+                        <button onclick="copyToClipboard('@joylovemakonnen', 'Social handle')" class="p-2.5 rounded-full bg-blushSoft text-roseDeep hover:bg-rosegold-gradient hover:text-white transition-colors shrink-0" aria-label="Copy Handle">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Instant-Feedback Inquiry Form -->
+                <div class="lg:col-span-7">
+                    <form id="inquiry-form" class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-plum mb-1.5">Your Name</label>
+                                <input type="text" id="name" required placeholder="e.g., Amanda" class="w-full px-4 py-3 rounded-2xl bg-blush border border-roseGold/35 text-sm text-plumDark placeholder-plumMuted/55 focus:outline-none focus:border-roseDeep transition-colors">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-plum mb-1.5">Email Address</label>
+                                <input type="email" id="email" required placeholder="you@brand.com" class="w-full px-4 py-3 rounded-2xl bg-blush border border-roseGold/35 text-sm text-plumDark placeholder-plumMuted/55 focus:outline-none focus:border-roseDeep transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="service-select" class="block text-xs font-semibold uppercase tracking-wider text-plum mb-1.5">Service Interested In</label>
+                            <select id="service-select" class="w-full px-4 py-3 rounded-2xl bg-blush border border-roseGold/35 text-sm text-plumDark focus:outline-none focus:border-roseDeep transition-colors">
+                                <option>Social Media Platform Management</option>
+                                <option>Influencer Marketing</option>
+                                <option>Content Creation</option>
+                                <option>Ads Management</option>
+                                <option>Community Management</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-plum mb-1.5">Tell Me About Your Brand</label>
+                            <textarea id="message" rows="4" required placeholder="Share your goals, timeline, or campaign idea..." class="w-full px-4 py-3 rounded-2xl bg-blush border border-roseGold/35 text-sm text-plumDark placeholder-plumMuted/55 focus:outline-none focus:border-roseDeep transition-colors resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 rounded-full bg-rosegold-gradient text-white font-semibold text-sm shadow-lg shadow-dustyRose/45 hover:shadow-xl hover:-translate-y-0.5 transition-all">
+                            <i class="fa-regular fa-paper-plane mr-2"></i>Send Inquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CLIENT & GROWTH REVIEW SECTION (RIGHT BEFORE FOOTER) -->
+    <section id="reviews" class="py-20 lg:py-24 bg-blushSoft/75 border-t border-roseGold/25 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-blushCard border border-roseGold/40 text-roseDeep text-[11px] font-semibold tracking-[0.2em] uppercase">
+                    <i class="fa-solid fa-heart text-dustyRose"></i>
+                    <span>Social Proof &amp; Love Notes</span>
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-plumDark mt-3 mb-4">
+                    Client &amp; <span class="text-rosegold-gradient">Growth Reviews</span>
+                </h2>
+                <p class="text-plumMuted text-sm sm:text-base">
+                    Check Joy’s active social channels and leave a review about working together.
+                </p>
+            </div>
+
+            <!-- Interactive Platform Status Indicators -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
+                <a href="https://instagram.com/joylovemakonnen" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-full bg-rosegold-gradient text-white flex items-center justify-center shadow-sm">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="font-serif font-bold text-plumDark leading-tight">Instagram</p>
+                            <p class="text-xs text-plumMuted">@joylovemakonnen</p>
+                        </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-champagne-light/45 text-plumDark border border-champagne/60 text-[10px] font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-champagne-dark animate-pulse"></span>Active
+                    </span>
+                </a>
+
+                <a href="https://tiktok.com/@joylovemakonnen" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-full bg-rosegold-gradient text-white flex items-center justify-center shadow-sm">
+                            <i class="fa-brands fa-tiktok text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="font-serif font-bold text-plumDark leading-tight">TikTok</p>
+                            <p class="text-xs text-plumMuted">@joylovemakonnen</p>
+                        </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-champagne-light/45 text-plumDark border border-champagne/60 text-[10px] font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-champagne-dark animate-pulse"></span>Active
+                    </span>
+                </a>
+
+                <a href="https://facebook.com/joylovemakonnen" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-full bg-rosegold-gradient text-white flex items-center justify-center shadow-sm">
+                            <i class="fa-brands fa-facebook-f text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="font-serif font-bold text-plumDark leading-tight">Facebook</p>
+                            <p class="text-xs text-plumMuted">@joylovemakonnen</p>
+                        </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-champagne-light/45 text-plumDark border border-champagne/60 text-[10px] font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-champagne-dark animate-pulse"></span>Active
+                    </span>
+                </a>
+            </div>
+
+            <!-- Reviews Grid & Persistent Submission Form -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left: Review Submission Form -->
+                <div class="lg:col-span-5">
+                    <form id="review-form" class="glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+                        <h3 class="font-serif text-xl font-bold text-plumDark">Leave a Review</h3>
+                        <p class="text-xs text-plumMuted">Your note is saved directly in this browser and appears right away.</p>
+
+                        <div>
+                            <label for="review-name" class="block text-xs font-semibold uppercase tracking-wider text-plum mb-1">Your Name</label>
+                            <input type="text" id="review-name" required placeholder="e.g., Sarah K." class="w-full px-4 py-2.5 rounded-2xl bg-blush border border-roseGold/35 text-sm text-plumDark focus:outline-none focus:border-roseDeep">
+                        </div>
+
+                        <div>
+                            <label for="review-role" class="block text-xs font-semibold uppercase tracking-wider text-plum mb-1">Role / Brand</label>
+                            <input type="text" id="review-role" required placeholder="e.g., Founder, Glow Studio" class="w-full px-4 py-2.5 rounded-2xl bg-blush border border-roseGold/35 text-sm text-plumDark focus:outline-none focus:border-roseDeep">
+                        </div>
+
+                        <div>
+                            <span class="block text-xs font-semibold uppercase tracking-wider text-plum mb-2">Rating</span>
+                            <div id="star-rating-picker" class="flex items-center gap-2 text-2xl cursor-pointer select-none">
+                                <button type="button" data-value="1" class="star-btn text-champagne transition-transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                                <button type="button" data-value="2" class="star-btn text-champagne transition-transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                                <button type="button" data-value="3" class="star-btn text-champagne transition-transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                                <button type="button" data-value="4" class="star-btn text-champagne transition-transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                                <button type="button" data-value="5" class="star-btn text-champagne transition-transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="review-comment" class="block text-xs font-semibold uppercase tracking-wider text-plum mb-1">Comment</label>
+                            <textarea id="review-comment" rows="3" required placeholder="Share your experience working with Makonnen..." class="w-full px-4 py-2.5 rounded-2xl bg-blush border border-roseGold/35 text-sm text-plumDark focus:outline-none focus:border-roseDeep resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-full bg-rosegold-gradient text-white font-semibold text-sm shadow-md shadow-dustyRose/40 hover:shadow-lg transition-all">
+                            Post Review &hearts;
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right: Submitted Reviews List -->
+                <div class="lg:col-span-7">
+                    <div id="reviews-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. MINIMAL FEMININE FOOTER -->
+    <footer class="py-14 bg-blush border-t border-roseGold/30 text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+            <p class="font-script text-5xl text-rosegold-gradient leading-none mb-2">Makonnen</p>
+            <p class="text-[11px] tracking-[0.26em] uppercase text-plumMuted mb-6">Social Media Marketing</p>
+
+            <div class="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-plumMuted mb-6">
+                <a href="#services" class="hover:text-roseDeep transition-colors">Services</a>
+                <a href="#pillars" class="hover:text-roseDeep transition-colors">Pillars</a>
+                <a href="#card" class="hover:text-roseDeep transition-colors">Business Card</a>
+                <a href="#reviews" class="hover:text-roseDeep transition-colors">Reviews</a>
+                <a href="#contact" class="hover:text-roseDeep transition-colors">Contact</a>
+            </div>
+
+            <div class="flex items-center justify-center gap-3 mb-7">
+                <a href="https://instagram.com/joylovemakonnen" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full border border-roseGold/45 bg-blushCard flex items-center justify-center text-roseDeep hover:bg-rosegold-gradient hover:text-white transition-all" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://tiktok.com/@joylovemakonnen" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full border border-roseGold/45 bg-blushCard flex items-center justify-center text-roseDeep hover:bg-rosegold-gradient hover:text-white transition-all" aria-label="TikTok">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+                <a href="https://facebook.com/joylovemakonnen" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full border border-roseGold/45 bg-blushCard flex items-center justify-center text-roseDeep hover:bg-rosegold-gradient hover:text-white transition-all" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="https://wa.me/254743811265" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full border border-roseGold/45 bg-blushCard flex items-center justify-center text-roseDeep hover:bg-rosegold-gradient hover:text-white transition-all" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+            </div>
+
+            <p class="text-xs text-plumMuted/80">
+                &copy; <span id="year"></span> MAKONNEN Social Media Marketing. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- SERVICE DETAIL MODAL -->
+    <div id="service-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-plumDark/45 backdrop-blur-sm">
+        <div class="modal-content glass-card w-full max-w-lg rounded-3xl p-6 sm:p-8 relative">
+            <button onclick="closeModal('service-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-blushSoft border border-roseGold/35 text-plumMuted hover:text-roseDeep flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="service-modal-icon" class="w-14 h-14 rounded-2xl bg-rosegold-gradient text-white flex items-center justify-center text-2xl mb-5 shadow-md shadow-dustyRose/40"></div>
+            <h3 id="service-modal-title" class="font-serif text-2xl font-bold text-plumDark mb-3"></h3>
+            <p id="service-modal-desc" class="text-plumMuted text-sm leading-relaxed mb-6"></p>
+            
+            <h4 class="text-xs font-semibold uppercase tracking-widest text-roseDeep mb-3">What’s Included</h4>
+            <ul id="service-modal-list" class="space-y-2.5 text-sm text-plum mb-8"></ul>
+
+            <a href="#contact" onclick="closeModal('service-modal')" class="w-full py-3.5 rounded-full bg-rosegold-gradient text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md shadow-dustyRose/40 hover:shadow-lg transition-all">
+                <span>Inquire About This Service</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- PORTRAIT URL SWAP MODAL -->
+    <div id="photo-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-plumDark/45 backdrop-blur-sm">
+        <div class="modal-content glass-card w-full max-w-md rounded-3xl p-6 sm:p-8 relative">
+            <button onclick="closeModal('photo-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-blushSoft border border-roseGold/35 text-plumMuted hover:text-roseDeep flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="font-serif text-xl font-bold text-plumDark mb-2">Swap Portrait Image</h3>
+            <p class="text-xs text-plumMuted leading-relaxed mb-5">
+                Defaulting to <code class="text-roseDeep font-semibold">Gemini_Generated_Image_a6d59ad6bbddc491.webp</code>. Paste a custom image URL below to preview it in both the Hero frame and Business Card avatar.
+            </p>
+            <input type="text" id="custom-photo-url" value="Gemini_Generated_Image_a6d59ad6bbddc491.webp" placeholder="https://... or Gemini_Generated_Image_a6d59ad6bbddc491.webp" class="w-full px-4 py-3 rounded-2xl bg-blush border border-roseGold/40 text-sm text-plumDark placeholder-plumMuted/55 focus:outline-none focus:border-roseDeep mb-4">
+            <div class="flex items-center gap-3">
+                <button onclick="applyPortraitUrl()" class="flex-1 py-3 rounded-full bg-rosegold-gradient text-white font-semibold text-xs sm:text-sm shadow-md shadow-dustyRose/40 hover:shadow-lg transition-all">
+                    Apply Photo
+                </button>
+                <button onclick="resetPortraitUrl()" class="px-5 py-3 rounded-full border border-roseGold/45 bg-blushCard text-plum text-xs sm:text-sm hover:bg-blushSoft transition-all">
+                    Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-plumDark text-white text-sm font-medium shadow-2xl shadow-plumDark/30 flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <i class="fa-solid fa-heart text-dustyRose"></i>
+        <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <script>
+        // Set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        // Copy to Clipboard
+        function copyToClipboard(text, label) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`${label} copied to clipboard!`);
+            } catch (err) {
+                showToast('Unable to copy. Please copy manually.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Service Modal Data
+        const servicesData = [
+            {
+                icon: 'fa-solid fa-mobile-screen-button',
+                title: 'Social Media Platform Management',
+                desc: 'We take the daily weight of social media off your shoulders so your brand stays consistent, polished, and active across all key channels.',
+                items: [
+                    'Monthly content calendar & strategic scheduling',
+                    'Bio optimization & cohesive feed aesthetics',
+                    'Multi-platform posting (Instagram, TikTok, Facebook)',
+                    'Monthly performance & growth analytics report'
+                ]
+            },
+            {
+                icon: 'fa-solid fa-users',
+                title: 'Influencer Marketing',
+                desc: 'Leverage authentic creator trust to put your brand directly in front of warm, engaged audiences ready to discover your products.',
+                items: [
+                    'Vetted creator sourcing aligned with your niche',
+                    'Campaign brief creation & creative direction',
+                    'Outreach, rate negotiation & coordination',
+                    'Tracking campaign reach, engagement & ROI'
+                ]
+            },
+            {
+                icon: 'fa-solid fa-pen-nib',
+                title: 'Content Creation',
+                desc: 'From high-converting short-form videos to soft-luxury static carousels, we craft content designed to stop the scroll and elevate your brand image.',
+                items: [
+                    'Short-form Reels & TikTok video concepts',
