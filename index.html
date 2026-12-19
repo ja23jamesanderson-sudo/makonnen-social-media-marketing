@@ -998,3 +998,227 @@
                 desc: 'From high-converting short-form videos to soft-luxury static carousels, we craft content designed to stop the scroll and elevate your brand image.',
                 items: [
                     'Short-form Reels & TikTok video concepts',
+                    'Branded graphic templates & carousel designs',
+                    'Persuasive captions & strategic hashtag research',
+                    'Product launch storytelling assets'
+                ]
+            },
+            {
+                icon: 'fa-solid fa-chart-simple',
+                title: 'Ads Management',
+                desc: 'Amplify your best-performing content with precision-targeted paid campaigns that turn impressions into real inquiries and sales.',
+                items: [
+                    'Meta (Instagram & Facebook) & TikTok ad setup',
+                    'Audience targeting & retargeting funnels',
+                    'A/B creative testing for optimal cost-per-result',
+                    'Weekly budget optimization & reporting'
+                ]
+            },
+            {
+                icon: 'fa-regular fa-comments',
+                title: 'Community Management',
+                desc: 'Build a loyal, responsive community where every follower feels heard, valued, and confident choosing your brand.',
+                items: [
+                    'Daily comment & direct message monitoring',
+                    'Warm, on-brand responses to customer inquiries',
+                    'Proactive outbound engagement with target audiences',
+                    'Sentiment tracking & customer feedback summaries'
+                ]
+            }
+        ];
+
+        function openServiceModal(index) {
+            const s = servicesData[index];
+            document.getElementById('service-modal-icon').innerHTML = `<i class="${s.icon}"></i>`;
+            document.getElementById('service-modal-title').textContent = s.title;
+            document.getElementById('service-modal-desc').textContent = s.desc;
+            document.getElementById('service-modal-list').innerHTML = s.items.map(item => `
+                <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-heart text-dustyRose mt-1 text-[11px]"></i>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+            document.getElementById('service-modal').classList.add('open');
+        }
+
+        // Portrait Swap Modal Helpers
+        function openPhotoModal() {
+            document.getElementById('photo-modal').classList.add('open');
+        }
+        function applyPortraitUrl() {
+            const url = document.getElementById('custom-photo-url').value.trim() || 'Gemini_Generated_Image_a6d59ad6bbddc491.jpeg';
+            document.getElementById('hero-portrait-img').src = url;
+            document.getElementById('card-avatar-img').src = url;
+            closeModal('photo-modal');
+            showToast('Portrait preview updated!');
+        }
+        function resetPortraitUrl() {
+            document.getElementById('custom-photo-url').value = 'Gemini_Generated_Image_a6d59ad6bbddc491.jpeg';
+            document.getElementById('hero-portrait-img').src = 'Gemini_Generated_Image_a6d59ad6bbddc491.jpeg';
+            document.getElementById('card-avatar-img').src = 'Gemini_Generated_Image_a6d59ad6bbddc491.jpeg';
+            closeModal('photo-modal');
+            showToast('Portrait reset to greenhouse photo');
+        }
+
+        // 3D Interactive Business Card Flip
+        function toggleBusinessCard() {
+            document.getElementById('business-card-inner').classList.toggle('is-flipped');
+        }
+
+        // Desktop 3D Tilt & Rose-Gold Foil Glare
+        const cardScene = document.getElementById('card-scene');
+        const cardTilt = document.getElementById('card-tilt');
+        if (cardScene && cardTilt) {
+            cardScene.addEventListener('mousemove', (e) => {
+                if (window.innerWidth < 768) return;
+                const rect = cardScene.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -7;
+                const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 7;
+
+                cardTilt.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                cardScene.style.setProperty('--glare-x', `${(x / rect.width) * 100}%`);
+                cardScene.style.setProperty('--glare-y', `${(y / rect.height) * 100}%`);
+            });
+            cardScene.addEventListener('mouseleave', () => {
+                cardTilt.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            });
+        }
+
+        // Dynamic vCard (.vcf) Downloader
+        function downloadVCard() {
+            const vcard = [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                'N:Makonnen;Joy Love;;;',
+                'FN:Joy Love Makonnen',
+                'ORG:MAKONNEN Social Media Marketing',
+                'TITLE:Founder & Brand Strategist',
+                'TEL;TYPE=CELL:+254743811265',
+                'EMAIL;TYPE=WORK:makonnenthebrand@gmail.com',
+                'NOTE:Your Brand, My Passion. Your Growth, Our Goal. Handles: @joylovemakonnen',
+                'END:VCARD'
+            ].join('\r\n');
+
+            const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'Joy-Love-Makonnen.vcf');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('vCard (.vcf) downloaded!');
+        }
+
+        // Close Modal Helper
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('open');
+        }
+        document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+            backdrop.addEventListener('click', (e) => {
+                if (e.target === backdrop) backdrop.classList.remove('open');
+            });
+        });
+
+        // Inquiry Form Submission
+        document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            showToast(`Thank you, ${name}! Your inquiry has been received.`);
+            e.target.reset();
+        });
+
+        // Persistent Star-Rating Reviews (localStorage)
+        const STORAGE_KEY = 'makonnen_client_reviews';
+        const defaultReviews = [
+            {
+                name: 'Faith W.',
+                role: 'Beauty Brand Owner',
+                rating: 5,
+                comment: 'Joy completely refreshed our Instagram aesthetic and our engagement felt warmer and more authentic within weeks!'
+            },
+            {
+                name: 'Brian M.',
+                role: 'Creative Director',
+                rating: 5,
+                comment: 'Super organized, creative with short-form video ideas, and always communicates with care and clarity.'
+            }
+        ];
+
+        let selectedRating = 5;
+        const starButtons = document.querySelectorAll('.star-btn');
+        function renderStarPicker() {
+            starButtons.forEach(btn => {
+                const val = Number(btn.dataset.value);
+                if (val <= selectedRating) {
+                    btn.classList.add('text-champagne');
+                    btn.classList.remove('text-champagne-light');
+                } else {
+                    btn.classList.remove('text-champagne');
+                    btn.classList.add('text-champagne-light');
+                }
+            });
+        }
+        starButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedRating = Number(btn.dataset.value);
+                renderStarPicker();
+            });
+        });
+
+        function getReviews() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+                return Array.isArray(saved) && saved.length > 0 ? saved : defaultReviews;
+            } catch {
+                return defaultReviews;
+            }
+        }
+
+        function renderReviews() {
+            const list = document.getElementById('reviews-list');
+            const reviews = getReviews();
+            list.innerHTML = reviews.map(r => {
+                const stars = Array.from({ length: 5 }, (_, i) =>
+                    `<i class="fa-solid fa-star ${i < r.rating ? 'text-champagne' : 'text-champagne-light'}"></i>`
+                ).join('');
+                return `
+                    <div class="glass-card rounded-3xl p-6 flex flex-col justify-between h-full">
+                        <div>
+                            <div class="flex items-center gap-1 text-xs mb-3">${stars}</div>
+                            <p class="text-sm text-plum leading-relaxed italic mb-5">“${r.comment}”</p>
+                        </div>
+                        <div class="pt-3 border-t border-roseGold/25">
+                            <p class="font-serif font-bold text-plumDark text-sm">${r.name}</p>
+                            <p class="text-[11px] text-plumMuted">${r.role}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('review-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newReview = {
+                name: document.getElementById('review-name').value.trim(),
+                role: document.getElementById('review-role').value.trim(),
+                rating: selectedRating,
+                comment: document.getElementById('review-comment').value.trim()
+            };
+            const reviews = [newReview, ...getReviews()];
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
+            renderReviews();
+            e.target.reset();
+            selectedRating = 5;
+            renderStarPicker();
+            showToast('Thank you for your lovely review!');
+        });
+
+        renderStarPicker();
+        renderReviews();
+    </script>
+</body>
+</html>
